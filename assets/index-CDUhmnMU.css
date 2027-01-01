@@ -1,0 +1,98 @@
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html, body { height: 100%; overflow: hidden; background: #000; color: #e9efe9; font: 16px/1.6 "Segoe UI", Roboto, system-ui, sans-serif; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+:root:lang(zh-Hant), :lang(zh-Hant) body { font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif }
+:root:lang(zh-Hans), :lang(zh-Hans) body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif }
+:root:lang(ja), :lang(ja) body { font-family: "Hiragino Sans", "Yu Gothic UI", Meiryo, "Noto Sans JP", system-ui, sans-serif }
+:root:lang(ko), :lang(ko) body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block }
+
+#recorder { position: fixed; inset: 0; pointer-events: none; font: 700 clamp(14px, 2.2vmin + 6px, 24px)/1.4 Consolas, "Courier New", monospace; text-shadow: 0 0 4px #000, 1px 1px 2px #000; letter-spacing: .04em }
+#recorder > div { position: absolute; margin: max(3.5vmin, 14px) max(4.5vmin, 16px) }
+#recorder small { display: block; font-size: .8em }
+.tl { top: env(safe-area-inset-top); left: env(safe-area-inset-left) }
+.tr { top: env(safe-area-inset-top); right: calc(env(safe-area-inset-right) + 44px) }
+/* The place to touch is larger than the sign. */
+#pause { position: fixed; top: env(safe-area-inset-top); right: env(safe-area-inset-right); width: 60px; height: 60px; padding: 0; background: none; border: 0; cursor: pointer; touch-action: manipulation }
+#pause svg { width: 30px; height: 30px; margin-top: 4px; fill: none; stroke: #e9efe9; stroke-width: 4; stroke-linecap: round; opacity: .8; filter: drop-shadow(0 0 3px #000) }
+.bl { bottom: env(safe-area-inset-bottom); left: env(safe-area-inset-left) }
+#dot { color: #f2150c; font-family: Arial, sans-serif; font-weight: 400 }
+/* The horde is close: the picture closes in. */
+.edge { position: fixed; inset: 0; pointer-events: none; opacity: 0 }
+#dark { box-shadow: inset 0 0 40vmin 16vmin #000 }
+.way, #how { direction: ltr }
+.way { display: flex; gap: 6px }
+.way i { position: relative; flex: 1; height: 8px; border-radius: 4px; background: #fff3 }
+.way i::before { content: ""; position: absolute; inset: 0; width: var(--done, 0%); border-radius: 4px; background: #35d98a }
+.way i.end::after { content: "✕"; position: absolute; left: var(--done); top: 50%; transform: translate(-50%, -50%); font: 900 26px/1 Arial, sans-serif; color: #ff3b2b; text-shadow: 0 0 4px #000, 0 0 2px #000 }
+#way { position: fixed; left: 50%; top: calc(max(3.5vmin, 14px) + 2.4em + env(safe-area-inset-top)); width: min(60vw, 320px); transform: translateX(-50%); pointer-events: none; opacity: .8 }
+#way i { height: 5px }
+/* Everyone who can be saved tonight; full = with you. */
+.people { display: flex; justify-content: center; gap: 7px }
+.people svg { width: 18px; height: 25px; fill: #0006; stroke: #e9efe9; stroke-width: 1.5; overflow: visible; opacity: .55 }
+.people svg.with { fill: #cfe4ff; stroke: #cfe4ff; opacity: 1; filter: drop-shadow(0 0 5px #9fc8ff) }
+.people.pop svg.with { animation: pop .5s }
+@keyframes pop { 30% { transform: scale(1.8) } }
+#friends { position: fixed; left: 0; right: 0; top: calc(max(3.5vmin, 14px) + 3.6em + env(safe-area-inset-top)); pointer-events: none }
+#saved { flex-wrap: wrap; row-gap: 4px; max-width: 320px }
+#saved svg { width: 30px; height: 42px }
+#saved svg.with { animation: pop .5s both; animation-delay: var(--at) }
+#saved.many { max-width: 250px }
+#saved.many svg { width: 24px; height: 33px }
+/* They were with you; they did not get out. */
+#saved svg.gone { animation: gone .7s both; animation-delay: var(--at) }
+@keyframes gone { from { fill: #cfe4ff; stroke: #cfe4ff; opacity: 1 } 40% { transform: translateY(-3px) } to { fill: #a3160d; stroke: #ff3b2b; opacity: .9; transform: translateY(4px) } }
+#result { width: min(80vw, 340px); padding: 10px 0 }
+#finger { position: fixed; left: 50%; bottom: calc(9vh + env(safe-area-inset-bottom)); transform: translateX(-50%); pointer-events: none; text-align: center; text-shadow: 0 0 5px #000, 0 1px 2px #000 }
+#finger svg { display: block; width: 88px; margin: 0 auto 4px; filter: drop-shadow(0 0 4px #000); overflow: visible }
+#finger path { fill: #f4fff8; stroke: #0a120d; stroke-width: 3; transition: transform .12s }
+#finger circle { fill: none; stroke: #35d98a; stroke-width: 6 }
+#finger #pull { stroke: #f4fff8; stroke-width: 7; stroke-dasharray: 0 100 }
+#finger b { font-size: 1.3rem }
+/* At a door, once you have pulled: only how far it has given way. */
+#finger.ring :is(path, #ring, b) { visibility: hidden }
+#finger.free path { transform: translate(9px, 16px) }
+#finger.free #ring { stroke: #ff3b2b; stroke-dasharray: 9 8 }
+#how { width: min(80vw, 320px) }
+
+#card { position: fixed; inset: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 1rem; padding: calc(1.5rem + env(safe-area-inset-top)) 1.5rem calc(1.5rem + env(safe-area-inset-bottom)); text-align: center; background: #000c }
+#card.solid { background: #000 }
+#card.dawn { background: linear-gradient(#0000 0, #0006 30%, #000a 60%, #000c); justify-content: safe end; text-shadow: 0 1px 8px #000; animation: come 1.2s }
+#card.dawn #how, #card.dawn footer { display: none }
+h1 { font-size: clamp(2.4rem, 11vmin, 5rem); letter-spacing: .06em; font-weight: 900; line-height: 1.1; text-wrap: balance }
+/* Letters that hang together, and marks above and below them. */
+:is(:lang(ar), :lang(hi), :lang(th)) h1 { letter-spacing: 0; line-height: 1.35 }
+#tongue { align-self: flex-end; display: flex; align-items: center; gap: .4rem; margin-bottom: auto }
+#tongue svg { width: 22px; height: 22px; fill: none; stroke: #9fb0a4; stroke-width: 1.5 }
+#tongue:not([hidden]) ~ footer { margin-bottom: auto }
+#language { font: inherit; font-size: 1rem; color: #e9efe9; background: #1b211d; border: 1px solid #4a524c; border-radius: 4px; min-height: 44px; padding: 0 .5em; max-width: 60vw }
+#detail { white-space: pre-line; color: #bcc6bd; max-width: 34em }
+#go { font: inherit; font-weight: 700; color: #07130c; background: #35d98a; border: 0; border-radius: 4px; padding: .7em 1.8em; cursor: pointer; min-height: 48px }
+#go:disabled { background: #333; color: #aaa; cursor: default }
+#buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem }
+#share { font: inherit; font-weight: 700; color: #e9efe9; background: #0008; border: 1px solid #6d776f; border-radius: 4px; padding: .7em 1.5em; cursor: pointer; min-height: 48px }
+/* One line after the other, each with a moment of its own. */
+#which { color: #9fb0a4; font-weight: 700 }
+#which:empty, #detail:empty { display: none }
+#sum { display: grid; gap: .15rem; width: min(80vw, 300px) }
+#sum div { display: flex; align-items: baseline; gap: .6em; animation: come .35s both; animation-delay: var(--at) }
+#sum dt { color: #bcc6bd; margin-inline-end: auto; text-align: start }
+#sum dd { font-weight: 900; font-size: 1.35rem; font-variant-numeric: tabular-nums }
+#sum em { font-style: normal; font-weight: 700; font-size: .85rem; color: #07130c; background: #35d98a; border-radius: 3px; padding: 0 .45em; order: 1 }
+@keyframes come { from { opacity: 0; transform: translateY(8px) } }
+#nights { display: flex; gap: 6px; width: min(100%, 360px) }
+#nights button { flex: 1; font: inherit; font-size: .9rem; line-height: 1.35; color: #e9efe9; background: #ffffff14; border: 1px solid #4a524c; border-radius: 4px; padding: .35em 0; min-height: 50px; cursor: pointer }
+#nights small { display: block; color: #cfe4ff }
+#nights .all { border-color: #35d98a }
+#nights .all small { color: #35d98a }
+#nights .now { background: #ffffff33 }
+#nights :disabled { opacity: .3; cursor: default }
+#follow { color: #b6e6cb; padding: .6em 1em; font-weight: 700 }
+#go:focus-visible, #pause:focus-visible, #buttons button:focus-visible, #nights button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+#options { display: grid; gap: .5rem; width: min(20rem, 100%); text-align: start; font-size: .95rem }
+#options input[type=range] { width: 100%; accent-color: #35d98a; height: 28px; display: block }
+#options output { float: inline-end; color: #9fb0a4 }
+footer { font-size: .8rem; color: #8e998f }
+footer a { color: #b6e6cb }
+@media (prefers-reduced-motion: reduce) { #card, #card * { animation-duration: .01s !important; animation-delay: 0s !important } }
+@media (max-height: 480px) { #saved svg { width: 22px; height: 30px } #nights button { min-height: 44px } #sum { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; width: 100% } #card { gap: .5rem; padding: .8rem } #options { grid-template-columns: 1fr 1fr; width: min(36rem, 100%); column-gap: 1.5rem } }

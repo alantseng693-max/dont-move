@@ -15,8 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-CslQ28oR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cgb80_qA.css">
+  <script type="module" crossorigin src="./assets/index-CyAREUXa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CDUhmnMU.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -34,6 +34,7 @@
 </div>
 
 <main id="card" class="solid">
+  <label id="tongue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="language" aria-label="Language"></select></label>
   <h1 id="title"></h1>
   <svg id="how" viewBox="0 0 300 110" aria-hidden="true">
     <rect x="8" y="8" width="132" height="94" rx="10" fill="#13241b"/><rect x="160" y="8" width="132" height="94" rx="10" fill="#0b0b0c"/>
@@ -45,17 +46,19 @@
     </g>
     <circle cx="97" cy="29" r="8" fill="#e9efe9"/><circle cx="244" cy="29" r="8" fill="#e9efe9"/>
   </svg>
+  <p id="which"></p>
   <div class="way" id="result"></div>
   <div class="people" id="saved" hidden></div>
   <p id="detail"></p>
-  <button id="go" type="button" disabled></button>
-  <button id="first" type="button" hidden></button>
+  <dl id="sum" hidden></dl>
+  <div id="buttons"><button id="go" type="button" disabled></button><button id="share" type="button" hidden></button></div>
+  <div id="nights" hidden></div>
   <a id="follow" target="_blank" rel="noopener" hidden></a>
   <div id="options">
     <label><span id="soundName"></span> <output id="volumeOut"></output><input id="volume" type="range" min="0" max="100" step="10"></label>
     <label><span id="shakeName"></span> <output id="shakeOut"></output><input id="shake" type="range" min="0" max="100" step="10"></label>
   </div>
-  <footer>
+  <footer dir="ltr" lang="en">
     Zombie: <a href="https://sketchfab.com/3d-models/realistic-zombie-hitman-8293bad9869e4a4d8a5f864c58b25a40" target="_blank" rel="noopener">"Realistic Zombie Hitman"</a> by Jungle Jim (jungle_jim), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (modified)<br>
     Zombie: <a href="https://sketchfab.com/3d-models/zombie-walk-test-165fd9342c364216bfdd8c2f1102223c" target="_blank" rel="noopener">"Zombie Walk Test"</a> by OSCAR CREATIVO (oscar_creativo), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (modified)<br>
     Motion: <a href="https://sketchfab.com/3d-models/zombie-73ef58af341e46afba1da53366ed79cf" target="_blank" rel="noopener">"Zombie"</a> by pxltiger, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (modified)<br>
