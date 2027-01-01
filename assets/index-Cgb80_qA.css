@@ -48,6 +48,7 @@ h1 { font-size: clamp(2.4rem, 11vmin, 5rem); letter-spacing: .06em; font-weight:
 #go { font: inherit; font-weight: 700; color: #07130c; background: #35d98a; border: 0; border-radius: 4px; padding: .7em 1.8em; cursor: pointer; min-height: 48px }
 #go:disabled { background: #333; color: #aaa; cursor: default }
 #first { font: inherit; color: #b9c2bb; background: none; border: 1px solid #4a524c; border-radius: 4px; padding: .5em 1.4em; cursor: pointer; min-height: 44px }
+#follow { color: #b6e6cb; padding: .6em 1em; font-weight: 700 }
 #first[hidden] { display: none }
 #go:focus-visible, #pause:focus-visible, #first:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
 #options { display: grid; gap: .5rem; width: min(20rem, 100%); text-align: left; font-size: .95rem }
