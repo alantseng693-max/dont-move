@@ -87,7 +87,7 @@ h1 { font-size: clamp(2.4rem, 11vmin, 5rem); letter-spacing: .06em; font-weight:
 #nights .all small { color: #35d98a }
 #nights .now { background: #ffffff33 }
 #nights :disabled { opacity: .3; cursor: default }
-#follow { color: #b6e6cb; padding: .6em 1em; font-weight: 700 }
+#follow { color: #b6e6cb; border: 1px solid #35d98a88; border-radius: 4px; padding: .6em 1em; font-weight: 700; text-decoration: none; text-wrap: balance; max-width: 100% }
 #go:focus-visible, #pause:focus-visible, #buttons button:focus-visible, #nights button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
 #options { display: grid; gap: .5rem; width: min(20rem, 100%); text-align: start; font-size: .95rem }
 #options input[type=range] { width: 100%; accent-color: #35d98a; height: 28px; display: block }
