@@ -1,6 +1,6 @@
 # DON'T MOVE｜別動
 
-A one-finger horror game for the browser. Play: https://night-signal-play.vercel.app/
+A one-finger horror game for the browser. Play: https://holdblink-escape.vercel.app/
 
 ## Credits
 
